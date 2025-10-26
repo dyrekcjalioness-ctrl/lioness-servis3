@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usługi – LIONESS Auto Serwis</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0a1a33;
+  color: #fff;
+}
+h2 {
+  text-align: center;
+  color: #ffcc00;
+  margin-top: 20px;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.left-panel {
+  background: #162d5c;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+.label-row {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+.label-row label {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  color: #ffcc00;
+}
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.input-row input {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  flex: 1;
+  text-align: center;
+}
+.input-row .btn {
+  flex: 0 0 80px;
+  padding: 6px;
+  font-size: 0.9em;
+}
+.record-list {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column; /* вертикальний список */
+  gap: 10px;
+}
+.record-item {
+  display: flex;
+  align-items: center;
+  background: #0f234d;
+  padding: 10px;
+  border-radius: 6px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.record-field {
+  background: #1b366d;
+  padding: 5px 8px;
+  border-radius: 4px;
+  flex: 1;
+  text-align: center;
+}
+.record-item button {
+  flex: 0 0 70px;
+  padding: 5px;
+}
+</style>
+</head>
+<body>
+
+<h2>Usługi – LIONESS Auto Serwis</h2>
+
+<div class="container">
+
+<div class="left-panel">
+  <h3>Dodaj usługę</h3>
+  <div class="label-row">
+    <label>Nazwa</label>
+    <label>Opis</label>
+    <label>Cena</label>
+    <label></label>
+  </div>
+  <div class="input-row">
+    <input type="text" id="inputNazwa" placeholder="np. Wymiana oleju">
+    <input type="text" id="inputOpis" placeholder="np. Silnik 2.0 TDI">
+    <input type="text" id="inputCena" placeholder="np. 150">
+    <button class="btn" id="saveService">Zapisz</button>
+  </div>
+  <div class="record-list" id="recordList"></div>
+</div>
+
+</div>
+
+<script>
+const inputNazwa = document.getElementById('inputNazwa');
+const inputOpis = document.getElementById('inputOpis');
+const inputCena = document.getElementById('inputCena');
+const recordList = document.getElementById('recordList');
+const saveService = document.getElementById('saveService');
+
+let zapisaneUslugi = [];
+
+saveService.addEventListener('click', () => {
+  const n = inputNazwa.value.trim();
+  const o = inputOpis.value.trim();
+  const c = inputCena.value.trim();
+  if (!n || !o || !c) {
+    alert("Uzupełnij wszystkie pola!");
+    return;
+  }
+  const usluga = { 
+    nazwa: n, 
+    opis: o, 
+    cena: c + 'zł' // автоматично додаємо zł
+  };
+  zapisaneUslugi.push(usluga);
+  renderRecords();
+  inputNazwa.value = '';
+  inputOpis.value = '';
+  inputCena.value = '';
+});
+
+function renderRecords() {
+  recordList.innerHTML = '';
+  zapisaneUslugi.forEach((u, index) => {
+    const item = document.createElement('div');
+    item.classList.add('record-item');
+    item.innerHTML = `
+      <div class="record-field">${u.nazwa}</div>
+      <div class="record-field">${u.opis}</div>
+      <div class="record-field">${u.cena}</div>
+      <button class="btn">Usuń</button>
+    `;
+    item.querySelector('button').addEventListener('click', () => {
+      zapisaneUslugi.splice(index, 1);
+      renderRecords();
+    });
+    recordList.appendChild(item);
+  });
+}
+</script>
+
+</body>
+</html>
